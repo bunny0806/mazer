@@ -5,12 +5,15 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build && npm run prettify",
+    "preview": "vite preview",
+    "test": "node --test tests/*.test.mjs",
+    "data:generate": "node scripts/generate-data.mjs",
+    "api": "npx --yes json-server@0.17.4 --watch src/static/data/data.json --port 3001",
     "watch": "vite build --watch",
     "prod-rtl": "npm run build && rtl",
     "rtl": "rtlcss -d \"dist/assets/compiled/css\" -e \".rtl.css\" && find . -type f -name '*.rtl.rtl.css' -delete",
     "prettify": "prettier --write 'dist/*.html'",
-    "zip": "bestzip template.zip dist/*",
-    "preview": "vite preview"
+    "zip": "bestzip template.zip dist/*"
   },
   "author": "zuramai",
   "license": "MIT",
