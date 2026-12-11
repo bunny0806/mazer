@@ -1,0 +1,74 @@
+{% set title = 'Orders' %}
+{% set filename = 'orders.html' %}
+
+{% extends 'src/layouts/store.html' %}
+
+{% block content %}
+<div class="page-heading">
+    <div class="page-title">
+        <div class="row align-items-end g-3">
+            <div class="col-12 col-md-6">
+                <h3 class="mb-1">Orders</h3>
+                <p class="text-subtitle text-muted mb-0">Search, filter and manage every order. Click a row for details.</p>
+            </div>
+            <div class="col-12 col-md-6">
+                <nav aria-label="breadcrumb" class="breadcrumb-header float-start float-md-end">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="index.html">Overview</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Orders</li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="page-content">
+    <section class="card">
+        <div class="card-header pb-0">
+            <!-- Status tabs (counts computed from data) -->
+            <ul class="nav nav-tabs status-tabs" id="status-tabs" role="tablist" aria-label="Filter by status"></ul>
+        </div>
+        <div class="card-body pt-4">
+            <form class="row g-2 align-items-center mb-3" id="order-filters" role="search" onsubmit="return false">
+                <div class="col-12 col-lg-5">
+                    <label class="visually-hidden" for="order-search">Search</label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="bi bi-search"></i></span>
+                        <input type="search" class="form-control" id="order-search" name="q" placeholder="Order ID, customer, email or city">
+                    </div>
+                </div>
+                <div class="col-6 col-lg-2">
+                    <label class="visually-hidden" for="order-period">Period</label>
+                    <select class="form-select" id="order-period" name="period">
+                        <option value="all">All time</option>
+                        <option value="7">Last 7 days</option>
+                        <option value="30">Last 30 days</option>
+                        <option value="90">Last 90 days</option>
+                    </select>
+                </div>
+                <div class="col-6 col-lg-2">
+                    <label class="visually-hidden" for="order-payment">Payment</label>
+                    <select class="form-select" id="order-payment" name="payment">
+                        <option value="all">All payments</option>
+                    </select>
+                </div>
+                <div class="col-12 col-lg-3 d-flex gap-2 justify-content-lg-end">
+                    <button type="button" class="btn btn-light-secondary flex-fill flex-lg-grow-0" id="clear-filters">
+                        <i class="bi bi-x-lg me-1"></i>Clear
+                    </button>
+                    <button type="button" class="btn btn-primary flex-fill flex-lg-grow-0" id="export-csv">
+                        <i class="bi bi-download me-1"></i>Export CSV
+                    </button>
+                </div>
+            </form>
+            <div class="small text-muted mb-2" id="filter-summary" aria-live="polite"></div>
+            <div id="orders-table"></div>
+        </div>
+    </section>
+</div>
+{% endblock %}
+
+{% block js %}
+<script type="module" src="assets/js/pages/orders.js"></script>
+{% endblock %}
