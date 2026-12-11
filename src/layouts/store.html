@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ShopPulse – e-commerce admin dashboard built on the Mazer Bootstrap 5 template">
+    <title>{{ title }} - {{ web_title }}</title>
+    {% block stylesfirst %}{% endblock %}
+    <link rel="stylesheet" href="assets/scss/app.scss">
+    <link rel="stylesheet" href="assets/scss/themes/dark/app-dark.scss">
+    <link rel="stylesheet" href="assets/scss/pages/store.scss">
+    <link rel="shortcut icon" href="assets/static/images/logo/favicon.svg" type="image/svg+xml">
+    {% block styles %}{% endblock %}
+</head>
+
+<body>
+    <script src="assets/static/js/initTheme.js"></script>
+    <a href="#main-content" class="visually-hidden-focusable position-absolute m-2 btn btn-primary">Skip to content</a>
+    <div id="app">
+        <div id="sidebar">
+            {% include "src/layouts/sidebar.html" %}
+        </div>
+        <div id="main" class="layout-navbar navbar-fixed">
+            <header>
+                <nav class="navbar navbar-expand navbar-top store-topbar" aria-label="Top bar">
+                    <div class="container-fluid gap-2 px-0">
+                        <a href="#" class="burger-btn d-block d-xl-none" aria-label="Toggle sidebar">
+                            <i class="bi bi-justify fs-3"></i>
+                        </a>
+
+                        <!-- Global order search: submits to the Orders page (?q=) -->
+                        <form class="topbar-search d-none d-md-flex flex-grow-1" action="orders.html" method="get" role="search">
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-search"></i></span>
+                                <input class="form-control" type="search" name="q" placeholder="Search orders, customers…" aria-label="Search orders">
+                            </div>
+                        </form>
+
+                        <div class="ms-auto d-flex align-items-center gap-1 gap-sm-2">
+                            <span class="badge api-mode-badge d-none d-sm-inline-block" data-api-mode></span>
+
+                            <!-- Notifications (bound to /notifications) -->
+                            <div class="dropdown">
+                                <button class="icon-btn" type="button" data-bs-toggle="dropdown" data-bs-auto-close="outside"
+                                    aria-expanded="false" aria-label="Notifications">
+                                    <i class="bi bi-bell fs-5"></i>
+                                    <span class="count badge rounded-pill bg-danger d-none" data-notification-count></span>
+                                </button>
+                                <div class="dropdown-menu dropdown-menu-end notification-dropdown p-0 shadow">
+                                    <div class="d-flex justify-content-between align-items-center px-3 py-2 border-bottom">
+                                        <h6 class="mb-0">Notifications</h6>
+                                        <button type="button" class="btn btn-link btn-sm p-0 text-decoration-none" data-mark-all-read>Mark all read</button>
+                                    </div>
+                                    <div data-notification-list></div>
+                                </div>
+                            </div>
+
+                            <!-- User menu (bound to /profile) -->
+                            <div class="dropdown">
+                                <a href="#" class="d-flex align-items-center gap-2 text-decoration-none" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Account menu">
+                                    <div class="text-end d-none d-lg-block">
+                                        <h6 class="mb-0" data-profile-name>&nbsp;</h6>
+                                        <small class="text-muted" data-profile-role>&nbsp;</small>
+                                    </div>
+                                    <span class="avatar-initials" data-profile-initials></span>
+                                </a>
+                                <ul class="dropdown-menu dropdown-menu-end shadow" style="min-width: 14rem;">
+                                    <li><h6 class="dropdown-header" data-profile-email></h6></li>
+                                    <li><a class="dropdown-item" href="orders.html"><i class="bi bi-receipt me-2"></i>Orders</a></li>
+                                    <li><a class="dropdown-item" href="products.html"><i class="bi bi-box-seam me-2"></i>Products</a></li>
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li><button class="dropdown-item" type="button" data-reset-demo><i class="bi bi-arrow-counterclockwise me-2"></i>Reset demo data</button></li>
+                                    <li><a class="dropdown-item" href="auth-login.html"><i class="bi bi-box-arrow-left me-2"></i>Logout</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </nav>
+            </header>
+            <main id="main-content">
+                {% block content %}{% endblock %}
+            </main>
+            {% include '../partials/footer.html' %}
+        </div>
+    </div>
+    <script src="assets/static/js/components/dark.js"></script>
+    <script src="assets/extensions/perfect-scrollbar/perfect-scrollbar.min.js"></script>
+    {% if isDev %}
+    <script src="assets/js/app.js" type="module"></script>
+    {% else %}
+    <script src="assets/compiled/js/app.js"></script>
+    {% endif %}
+    {% block js %}{% endblock %}
+</body>
+
+</html>
