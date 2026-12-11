@@ -1,0 +1,35 @@
+// ShopPulse wordmark (replaces Mazer's image logo in the shared sidebar)
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    text-decoration: none;
+    line-height: 1;
+
+    .brand-mark {
+        display: inline-grid;
+        place-items: center;
+        width: 2rem;
+        height: 2rem;
+        border-radius: .65rem;
+        background: linear-gradient(135deg, $primary, shade-color($primary, 25%));
+        color: #fff;
+        font-size: 1rem;
+        box-shadow: 0 6px 14px rgba($primary, .35);
+    }
+
+    .brand-name {
+        font-size: 1.2rem;
+        font-weight: 800;
+        letter-spacing: -.02em;
+        color: $headings-color;
+
+        span { color: $primary; }
+    }
+}
+
+[data-bs-theme="dark"] .brand .brand-name {
+    color: #e5e7eb;
+
+    span { color: tint-color($primary, 35%); }
+}

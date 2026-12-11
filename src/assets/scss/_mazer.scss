@@ -32,6 +32,7 @@
     2.19 Comment
     2.20 Placeholder
     2.21 Flag
+    2.22 Brand (ShopPulse)
 4. Pages
     4.0 Layout
     4.1 Auth
@@ -105,6 +106,9 @@
 
 // - 2.20 Placeholder
 @import "./components/placeholders";
+
+// - 2.22 Brand (ShopPulse logo/wordmark used in the sidebar)
+@import "./components/brand";
 
 // - 4.0 Layout
 @import "./layouts/main.scss";

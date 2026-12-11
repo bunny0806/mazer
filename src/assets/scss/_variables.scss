@@ -16,7 +16,7 @@ $dark-mode: false !default;
 @import "~bootstrap/scss/functions";
 
 $theme-colors-light: (
-  'primary': #ebf3ff,
+  'primary': #e3f2ef,
   'secondary': #E6EAEE,
   'success': #D2FFE8 ,
   'danger': #FFDEDE,
@@ -28,7 +28,7 @@ $theme-colors-light: (
 $alert-colors: (
     primary: (
         text-color: #fff,
-        background-color: #435ebe
+        background-color: #0f766e
     ),
     secondary: (
         text-color: #383d41,
@@ -95,7 +95,7 @@ $btn-colors: (
 //
 // Settings for the `<body>` element.
 
-$body-bg: #f2f7ff !default;
+$body-bg: #f4f7f7 !default;
 $body-color: #607080 !default;
 $body-text-align: null !default;
 
@@ -128,7 +128,7 @@ $grays: (
 ) !default;
 // fusv-enable
 
-$blue:    #435ebe !default;
+$blue:    #0f766e !default;
 $indigo:  #6610f2 !default;
 $purple:  #6f42c1 !default;
 $pink:    #d63384 !default;
@@ -170,16 +170,16 @@ $dark:          $body-bg;
 // Mazer Variables
 
 $sidebar-bg: #fff !default;
-$sidebar-link-color: #25396f !default;
+$sidebar-link-color: #1e3a4c !default;
 $sidebar-link-hover-bg:         rgb(240, 241, 245) !default;
-$sidebar-link-hover-color:      #25396f !default;
+$sidebar-link-hover-color:      #1e3a4c !default;
 $sidebar-submenu-color:         $sidebar-link-color !default;
 $sidebar-submenu-hover-color:   $primary !default;
 
 // Pages
 $page-auth-bg:   $white !default;
-$page-auth-right-bg:   linear-gradient(90deg, #2d499d,#3f5491) !default;
-$page-error-bg:  #ebf3ff !default;
+$page-auth-right-bg:   linear-gradient(90deg, #115e59, #0f766e) !default;
+$page-error-bg:  #e3f2ef !default;
 
 // Divider
 $divider-bg:    #DFE3E7 !default;
@@ -189,7 +189,7 @@ $divider-text-bg: $white !default;
 $swal-popup-bg:                 $sidebar-bg;
 $swal-popup-color:              inherit;
 $swal-confirm-button-bg:        $primary;
-$swal-confirm-button-bg-hover:  #187de4;
+$swal-confirm-button-bg-hover:  #115e59;
 
 // Layout Horizontal
 $horizontal-header-bg: $white !default;
@@ -197,7 +197,7 @@ $horizontal-navbar-bg: $primary !default;
 $horizontal-submenu-bg: $white !default;
 $horizontal-submenu-link-color: $gray-600 !default;
 $horizontal-submenu-link-hover-bg: #1b1b28 !default;
-$horizontal-submenu-link-hover-color: #187de4 !default;
+$horizontal-submenu-link-hover-color: #0f766e !default;
 $horizontal-submenu-shadow-color: rgba(100,100,100,.1);
 
 // scss-docs-start theme-colors-map
@@ -643,7 +643,7 @@ $headings-font-family:        null !default;
 $headings-font-style:         null !default;
 $headings-font-weight:        700 !default;
 $headings-line-height:        1.2 !default;
-$headings-color:              #25396f !default;
+$headings-color:              #1e3a4c !default;
 
 // scss-docs-start display-headings
 $display-font-sizes: (
