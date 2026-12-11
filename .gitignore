@@ -12,3 +12,6 @@ dist.zip
 .pnp.*
 dist/*
 template.zip
+# Local environment
+.env
+.env.local
